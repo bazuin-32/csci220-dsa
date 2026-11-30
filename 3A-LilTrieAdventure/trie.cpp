@@ -7,6 +7,8 @@
  */
 
 #include "trie.h"
+#include <cstddef>
+#include <vector>
 
 void trie::insert(const std::string& s) {
     // iterate through each character of the string while traversing the trie
@@ -120,4 +122,55 @@ std::vector<std::string> trie::_get_words(node* root, const std::string& current
     }
 
     return words;
+}
+
+std::size_t trie::size() const {
+    return root.size();
+}
+
+std::size_t trie::node::size() const {
+    std::size_t count = 0;
+
+    // if this node is terminal, count it as a word
+    if (is_terminal) {
+        count++;
+    }
+
+    // recursively count the words in the children
+    for (trie::node* child : children) {
+        if (child) {
+            count += child->size();
+        }
+    }
+
+    return count;
+}
+
+std::size_t trie::node::node_children() const {
+    std::size_t count = 0;
+
+    // count the number of non-null children
+    for (trie::node* child : children) {
+        if (child) {
+            count++;
+        }
+    }
+
+    return count;
+}
+
+void trie::children_histogram(std::vector<std::size_t>& histo) const {
+    root.children_histogram(histo);
+}
+
+void trie::node::children_histogram(std::vector<std::size_t>& histo) const {
+    // increment histogram count
+    histo[node_children()]++;
+    
+    // recursive call on all children
+    for (trie::node* child : children) {
+        if (child) {
+            child->children_histogram(histo);
+        }
+    }
 }

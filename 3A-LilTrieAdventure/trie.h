@@ -9,6 +9,7 @@
 #ifndef _TRIE_H
 #define _TRIE_H
 
+#include <cstddef>
 #include <string>
 #include <vector>
 
@@ -24,6 +25,9 @@ public:
     bool contains(const std::string &s);
     bool is_prefix(const std::string &s);
     void extend(const std::string &prefix, std::vector<std::string> &result);
+    void finalize() {};
+    std::size_t size() const;
+    void children_histogram(std::vector<std::size_t>& histo) const;
 
 private:
     struct node {
@@ -36,6 +40,11 @@ private:
                 delete children[i];
             }
         }
+        
+        void finalize() {};
+        std::size_t size() const;
+        std::size_t node_children() const; // returns the number of non-null children
+        void children_histogram(std::vector<std::size_t>& histo) const;
     };
     
     node root;
