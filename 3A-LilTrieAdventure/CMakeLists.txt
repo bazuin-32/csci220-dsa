@@ -19,9 +19,9 @@ file(COPY dictionary.txt DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
 
 add_compile_options(-pedantic -Wall -Wextra -Werror=vla)
 
-add_executable(run-test trie.h trie.cpp liltrie.h liltrie.cpp bitwiseops.h random220.h 
+add_executable(run-test mnode_trie.h mnode_trie.cpp trie.h trie.cpp liltrie.h liltrie.cpp bitwiseops.h random220.h 
 		main-test.cpp random220.cpp)
 
-add_executable(run-main trie.h trie.cpp liltrie.h liltrie.cpp bitwiseops.h random220.h 
+add_executable(run-main mnode_trie.h mnode_trie.cpp trie.h trie.cpp liltrie.h liltrie.cpp bitwiseops.h random220.h 
 		main.cpp random220.cpp)
 

@@ -19,12 +19,12 @@ int main()
 		v.push_back(word);
 	}
 
-	// test_node_functions<trie>( t, v, true );
+	test_node_functions<trie>( t, v, true );
 	// 
 
-	std::vector<std::size_t> histo(LETTERS + 1);
+	// std::vector<std::size_t> histo(LETTERS + 1);
 	
-	test_child_histogram(t, v, histo);
+	// test_child_histogram(t, v, histo);
 #endif
 	return 0;
 }

@@ -2,6 +2,7 @@
 
 #include "random220.h"
 #include "trie.h"
+#include "mnode_trie.h"
 
 #include "liltrie.h"
 
@@ -40,35 +41,16 @@ int main()
 		dict.push_back(word);
 	}
 	
-	// write data points here
-	std::ofstream lnode_file("lnode.csv");
-	std::ofstream mnode_file("mnode.csv");
-	std::ofstream fnode_file("fnode.csv");
-	
-	lnode_file << "words,footprint\n";
-	mnode_file << "words,footprint\n";
-	fnode_file << "words,footprint\n";
+	// write word count and time trials for each implementation
+	std::ofstream out("trie_times.csv");
+	out << "word_count,3P_time,O_time\n";
 
-	for (std::size_t i = 0; i < 100; i++) {
-		trie t;
-		std::vector<std::size_t> H(LETTERS + 1);
-		collect_child_histogram(t, dict, H);
-		
-		std::size_t w = t.size(); // number of words in the trie
-		std::size_t n = nodecount(H); // number of nodes in the trie
-
-		// for a given number of words in a trie, compute the footprint of storing them with each node type
-		// store these data points into csvs
-		lnode_file << w << ',' << Lnode_footprint(n) << '\n';
-		mnode_file << w << ',' << Mnode_footprint(H) << '\n';
-		fnode_file << w << ',' << Fnode_footprint(n) << '\n';
-		
-		// std::printf(
-		// 	"(%zu, %zu) (%zu, %zu), (%zu, %zu)\n",
-		// 	w, Lnode_footprint(n),
-		// 	w, Mnode_footprint(H),
-		// 	w, Fnode_footprint(n)
-		// );
+	for (int i = 0; i < 100; i++) {
+		trie trie3P;
+		mnode_trie trieO;
+		auto secs = time_trials(trie3P, trieO, dict);
+		std::size_t W = trie3P.size();
+		out << W << ',' << secs.first.count() << ',' << secs.second.count() << '\n';
 	}
 
 	return 0;
