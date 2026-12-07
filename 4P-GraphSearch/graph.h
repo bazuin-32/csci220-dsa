@@ -3,7 +3,7 @@
  *
  * Declaration of the graph class.
  * 
- * Author: <your name here>
+ * Author: Ameen Johnson
  */
 
 #ifndef _GRAPH_BFS_H
@@ -24,6 +24,7 @@ public:
 	std::vector<int> find_shortest_path(int from, int to);
 
 private:
+    std::vector<std::vector<int>> _adjacency_list;
 
 };
 
